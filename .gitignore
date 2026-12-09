@@ -1,0 +1,25 @@
+# macOS files
+.DS_Store
+
+# Python environment and cache
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Credentials
+.env
+.env.*
+*.pem
+*.key
+
+# Private information
+Private_Data/
+Records/
+data/
+*.json
+*.db
+*.sqlite
+*.sqlite3
+*.log
+*.docx
