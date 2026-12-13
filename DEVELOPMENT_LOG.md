@@ -1,6 +1,6 @@
 # Development log
 
-This log was prepared on 9 December 2026 from the project session records. Entries before the first Git commit are retrospective, not historical commits.
+This log was initially prepared on 9 December 2026 from the project session records and updated on 13 December 2026. Entries before the first Git commit are retrospective, not historical commits.
 
 ## Day 0 | 26 November 2026
 
@@ -21,8 +21,17 @@ This log was prepared on 9 December 2026 from the project session records. Entri
 - Configured a GitHub noreply commit email and created initial ignore rules.
 - Reviewed the saved Python source for privacy and ran scripted conversation, memory and calculator scenarios in an assistant execution environment. All three scenarios exited successfully with expected outputs. Full testing on the target Mac remains pending.
 - Prepared public project documentation with AI assistance disclosure.
-- Repository publication is the next setup step; no earlier commits are claimed.
+- Published the public repository on 9 December 2026 using GitHub Desktop. The first commit (`a59b1d2`) contains the initial prototype, README, development log and ignore rules. No earlier commits are claimed.
+
+## Day 2 | 10 to 13 December 2026
+
+- Completed guided exercises on text file handling, JSON serialization and retrieval, and persistent factual memory. First submitted scores: 18/20; corrected scores: 20/20. The exercises followed instruction and, where needed, corrective guidance.
+- Corrected a closed file reference in the first exercise and learned why relative paths depend on the working directory.
+- Added `pathlib` based file location, startup loading with a `FileNotFoundError` fallback, and immediate JSON saving when facts are created or updated. Moved the success message after the write following code review.
+- The author reported successful restart testing. The updated code passed assistant inspection; comprehensive regression testing has not yet been performed for this revision.
+- Reviewed the visible GitHub Desktop changes: only the Python source was listed before documentation updates, and the private JSON memory file was absent. No personal values were visible in the reviewed diff.
+- Conversation history remains temporary. Corrupted JSON, failed writes and encryption are not yet implemented. Publication of this revision is pending at the time of writing.
 
 ## Next development milestone
 
-Learn file handling and JSON, then implement persistent memory. Keep runtime personal data outside the public repository. Continue testing and documenting meaningful changes.
+Implement persistent conversation history and safe handling of corrupted memory files. Continue testing and documenting meaningful changes, and review all selected files before publication.

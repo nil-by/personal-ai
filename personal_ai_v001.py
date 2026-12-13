@@ -1,3 +1,9 @@
+import json
+from pathlib import Path
+folder = Path(__file__).resolve().parent
+file_path = folder / "personal_memory.json"
+
+
 def respond(command):
     if command == "hello":
         return "Hello! How can I help you?"
@@ -15,7 +21,11 @@ def respond(command):
 
 
 
-info ={}
+try:
+    with open(file_path, "r") as file:
+        personal_memory = json.load(file)
+except FileNotFoundError:
+    personal_memory = {}
 memory =[]
 while True:
     comment = input("")
@@ -53,12 +63,14 @@ while True:
     elif order == "remember":
         key = input("What should i remember?").lower()
         value = input("What is its value?")
-        info[key]= value
+        personal_memory[key]= value
+        with open(file_path, "w") as file:
+            json.dump(personal_memory,file,indent=4)
         print("Information saved")
     elif order == "recall":
         thing = input("Recall what? ").lower()
-        if thing in info:
-            print(info[thing])
+        if thing in personal_memory:
+            print(personal_memory[thing])
         else:
             print("I dont know that.")
     else:
