@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 folder = Path(__file__).resolve().parent
 file_path = folder / "personal_memory.json"
-
+file_path_2 = folder/ "convo_memory.json"
 
 def respond(command):
     if command == "hello":
@@ -11,7 +11,7 @@ def respond(command):
         return "I am functioning properly"
     elif command == "history":
         all = ""
-        for number, name in enumerate(memory, start=1):
+        for number, name in enumerate(convo_memory, start=1):
             all += f'{number}. {name}' + "\n"
         return all
     
@@ -26,12 +26,24 @@ try:
         personal_memory = json.load(file)
 except FileNotFoundError:
     personal_memory = {}
-memory =[]
+except json.JSONDecodeError:
+    print("Warning: Personal memory file is corrupted.")
+    raise SystemExit
+try:
+    with open(file_path_2, "r") as file:
+        convo_memory = json.load(file)
+except FileNotFoundError:
+    convo_memory =[]
+except json.JSONDecodeError:
+    print("Warning: Conversation memory file is corrupted.")
+    raise SystemExit
 while True:
     comment = input("")
     order =comment.lower()
     if order not in ("bye", "history", "remember", "recall","calculate"):
-        memory.append(comment)
+        convo_memory.append(comment)
+        with open(file_path_2, "w") as file:
+            json.dump(convo_memory, file, indent=4)
     if order == 'bye':
         print("Goodbye!")
         break

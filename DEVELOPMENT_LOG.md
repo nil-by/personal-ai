@@ -1,6 +1,6 @@
 # Development log
 
-This log was initially prepared on 9 December 2026 from the project session records and updated on 13 December 2026. Entries before the first Git commit are retrospective, not historical commits.
+This log was initially prepared on 9 December 2026 from the project session records and updated on 14 December 2026. Entries before the first Git commit are retrospective, not historical commits.
 
 ## Day 0 | 26 November 2026
 
@@ -30,8 +30,16 @@ This log was initially prepared on 9 December 2026 from the project session reco
 - Added `pathlib` based file location, startup loading with a `FileNotFoundError` fallback, and immediate JSON saving when facts are created or updated. Moved the success message after the write following code review.
 - The author reported successful restart testing. The updated code passed assistant inspection; comprehensive regression testing has not yet been performed for this revision.
 - Reviewed the visible GitHub Desktop changes: only the Python source was listed before documentation updates, and the private JSON memory file was absent. No personal values were visible in the reviewed diff.
-- Conversation history remains temporary. Corrupted JSON, failed writes and encryption are not yet implemented. Publication of this revision is pending at the time of writing.
+- Conversation history remains temporary. Corrupted JSON, failed writes and encryption are not yet implemented. Published version 0.2 on 13 December 2026 in commit `6155c4a`.
+
+## Day 3 | 14 December 2026
+
+- Completed persistent conversation history and invalid JSON handling challenges, scoring 15/15 on first submissions after instruction.
+- Added startup loading and immediate saving of ordinary messages to `convo_memory.json`, preserving capitalization, order and duplicates while excluding special commands.
+- Added separate corruption warnings and safe startup termination for both memory files without overwriting either file.
+- The assistant tested a reconstructed copy of the submitted code in disposable directories: malformed JSON in each file triggered the correct warning and exit, with both files unchanged. Missing files, restart persistence, repeated messages, factual recall, calculator division by zero and command exclusion also passed. These tests do not establish full regression coverage or verify the exact saved Mac file.
+- Memory files remain unencrypted. Incorrect JSON data types and failed writes remain unhandled. Publication of version 0.3 is pending.
 
 ## Next development milestone
 
-Implement persistent conversation history and safe handling of corrupted memory files. Continue testing and documenting meaningful changes, and review all selected files before publication.
+Improve storage reliability and data validation, and prepare for database storage. Continue reviewing all selected files before publication.
